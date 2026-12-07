@@ -4,6 +4,24 @@ import { motion } from "framer-motion";
 const API = "http://127.0.0.1:8000/api";
 const SERVER = "http://127.0.0.1:8000";
 
+function getSafeImageUrl(value) {
+  if (typeof value !== "string" || !value.trim()) {
+    return "";
+  }
+
+  try {
+    const url = new URL(value, SERVER);
+
+    if (!["http:", "https:"].includes(url.protocol)) {
+      return "";
+    }
+
+    return url.href;
+  } catch {
+    return "";
+  }
+}
+
 function AdminDashboard({ token, onBack }) {
   const [orders, setOrders] = useState([]);
   const [products, setProducts] = useState([]);
@@ -277,7 +295,22 @@ function AdminDashboard({ token, onBack }) {
 
   function handleProductChange(event) {
     const { name, value } = event.target;
-    setProductForm((previous) => ({ ...previous, [name]: value }));
+
+    const allowedFields = [
+      "product_name",
+      "description",
+      "price",
+      "stock_quantity",
+    ];
+
+    if (!allowedFields.includes(name)) {
+      return;
+    }
+
+    setProductForm((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
   }
 
   function handleImageSelect(event) {
@@ -1094,7 +1127,7 @@ function AdminDashboard({ token, onBack }) {
                       src={
                         selectedImage
                           ? URL.createObjectURL(selectedImage)
-                          : productForm.image_url
+                          : getSafeImageUrl(productForm.image_url)
                       }
                       alt="Product preview"
                     />
@@ -1174,7 +1207,7 @@ function AdminDashboard({ token, onBack }) {
                     <div className="admin-product-card-image">
                       {product.image_url ? (
                         <img
-                          src={product.image_url}
+                          src={getSafeImageUrl(product.image_url)}
                           alt={product.product_name}
                         />
                       ) : (
