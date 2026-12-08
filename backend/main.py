@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from app.sales_history_routes import router as sales_history_router
 from fastapi import FastAPI
@@ -32,6 +33,11 @@ with engine.begin() as connection:
             VALUES ('customer')
             ON CONFLICT (role_name) DO NOTHING
         """)
+    )
+if os.getenv("BOOTSTRAP_ADMIN") == "true":
+    import runpy
+    runpy.run_path(
+        str(Path(__file__).resolve().parent / "create_admin.py")
     )
 UPLOAD_DIR = Path(__file__).resolve().parent / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
