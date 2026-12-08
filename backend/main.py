@@ -7,6 +7,8 @@ from app.recommendation_routes import router as recommendation_router
 from sqlalchemy import text
 from app.purchase_prediction_routes import router as purchase_prediction_router
 from app.database import engine
+from app.database import Base
+from app import models
 from app.product_routes import router as product_router
 from app.cart_routes import router as cart_router
 from app.auth.routes import router as auth_router
@@ -22,6 +24,7 @@ app = FastAPI(
     description="AI-powered e-commerce application",
     version="1.0.0"
 )
+Base.metadata.create_all(bind=engine)
 
 UPLOAD_DIR = Path(__file__).resolve().parent / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
