@@ -45,16 +45,18 @@ app.include_router(customer_segmentation_router)
 app.include_router(fraud_detection_router)
 app.include_router(sales_history_router)
 
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
+        "https://smart-ai-ecommerce.onrender.com",
         "http://localhost:5173",
-        "https://YOUR-FRONTEND-URL.onrender.com",
     ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 
 @app.get("/")
