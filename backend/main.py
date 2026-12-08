@@ -25,7 +25,14 @@ app = FastAPI(
     version="1.0.0"
 )
 Base.metadata.create_all(bind=engine)
-
+with engine.begin() as connection:
+    connection.execute(
+        text("""
+            INSERT INTO roles (role_name)
+            VALUES ('customer')
+            ON CONFLICT (role_name) DO NOTHING
+        """)
+    )
 UPLOAD_DIR = Path(__file__).resolve().parent / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
