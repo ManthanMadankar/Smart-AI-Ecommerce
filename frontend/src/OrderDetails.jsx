@@ -12,7 +12,8 @@ function getStageIndex(status) {
   const s = (status || "").toLowerCase().trim();
   if (s === "pending" || s === "placed" || s === "created") return 0;
   if (s === "processing" || s === "confirmed" || s === "packed") return 1;
-  if (s === "shipped" || s === "in_transit" || s === "out_for_delivery") return 2;
+  if (s === "shipped" || s === "in_transit" || s === "out_for_delivery")
+    return 2;
   if (s === "delivered" || s === "completed") return 3;
   return 0;
 }
@@ -48,7 +49,11 @@ function OrderDetails({ token, orderId, onBack }) {
     return (
       <div className="order-details-shell">
         <div className="order-details-nav">
-          <button type="button" className="order-details-back-btn" onClick={onBack}>
+          <button
+            type="button"
+            className="order-details-back-btn"
+            onClick={onBack}
+          >
             ← Back to My Orders
           </button>
         </div>
@@ -64,7 +69,11 @@ function OrderDetails({ token, orderId, onBack }) {
     return (
       <div className="order-details-shell">
         <div className="order-details-nav">
-          <button type="button" className="order-details-back-btn" onClick={onBack}>
+          <button
+            type="button"
+            className="order-details-back-btn"
+            onClick={onBack}
+          >
             ← Back to My Orders
           </button>
         </div>
@@ -73,10 +82,18 @@ function OrderDetails({ token, orderId, onBack }) {
           <h3>Unable to Load Order</h3>
           <p>{error}</p>
           <div className="order-details-error-actions">
-            <button type="button" className="order-details-primary-btn" onClick={loadOrder}>
+            <button
+              type="button"
+              className="order-details-primary-btn"
+              onClick={loadOrder}
+            >
               Try Again
             </button>
-            <button type="button" className="order-details-secondary-btn" onClick={onBack}>
+            <button
+              type="button"
+              className="order-details-secondary-btn"
+              onClick={onBack}
+            >
               Return to Orders
             </button>
           </div>
@@ -89,14 +106,22 @@ function OrderDetails({ token, orderId, onBack }) {
     return (
       <div className="order-details-shell">
         <div className="order-details-nav">
-          <button type="button" className="order-details-back-btn" onClick={onBack}>
+          <button
+            type="button"
+            className="order-details-back-btn"
+            onClick={onBack}
+          >
             ← Back to My Orders
           </button>
         </div>
         <div className="order-details-state-card">
           <h3>Order Not Found</h3>
           <p>We could not locate the details for this order.</p>
-          <button type="button" className="order-details-secondary-btn" onClick={onBack}>
+          <button
+            type="button"
+            className="order-details-secondary-btn"
+            onClick={onBack}
+          >
             Return to Orders
           </button>
         </div>
@@ -112,7 +137,11 @@ function OrderDetails({ token, orderId, onBack }) {
     <div className="order-details-shell">
       {/* Top Navigation */}
       <div className="order-details-nav">
-        <button type="button" className="order-details-back-btn" onClick={onBack}>
+        <button
+          type="button"
+          className="order-details-back-btn"
+          onClick={onBack}
+        >
           <span className="order-back-arrow">←</span> Back to My Orders
         </button>
       </div>
@@ -149,7 +178,10 @@ function OrderDetails({ token, orderId, onBack }) {
             <span className="order-progress-cancelled-icon">✕</span>
             <div>
               <strong>This order has been cancelled</strong>
-              <p>If payment was deducted, your refund will be returned to your original payment method.</p>
+              <p>
+                If payment was deducted, your refund will be returned to your
+                original payment method.
+              </p>
             </div>
           </div>
         ) : (
@@ -197,7 +229,8 @@ function OrderDetails({ token, orderId, onBack }) {
             <div className="order-panel-header">
               <h2>Items Ordered</h2>
               <span className="order-items-counter">
-                {order.items?.length || 0} {order.items?.length === 1 ? "item" : "items"}
+                {order.items?.length || 0}{" "}
+                {order.items?.length === 1 ? "item" : "items"}
               </span>
             </div>
 
@@ -207,7 +240,13 @@ function OrderDetails({ token, orderId, onBack }) {
                   <div className="order-item-thumbnail">
                     {item.image_url || item.image ? (
                       <img
-                        src={item.image_url || item.image}
+                        src={
+                          (item.image_url || item.image)?.startsWith(
+                            "/uploads/",
+                          )
+                            ? `${import.meta.env.VITE_API_URL}${item.image_url || item.image}`
+                            : item.image_url || item.image
+                        }
                         alt={item.product_name}
                       />
                     ) : (
@@ -250,7 +289,9 @@ function OrderDetails({ token, orderId, onBack }) {
               <div className="order-shipping-pin">📍</div>
               <div className="order-shipping-content">
                 <strong>Recipient Address</strong>
-                <p>{order.shipping_address || "No shipping address provided."}</p>
+                <p>
+                  {order.shipping_address || "No shipping address provided."}
+                </p>
               </div>
             </div>
           </div>
